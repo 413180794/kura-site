@@ -4,13 +4,18 @@
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".brand-tab[data-brand]"));
   var panels = Array.prototype.slice.call(document.querySelectorAll(".brand-panel[data-brand]"));
-  var validBrands = {};
+  var validBrands = Object.create(null);
   tabs.forEach(function (btn) {
-    validBrands[btn.getAttribute("data-brand")] = true;
+    var key = btn.getAttribute("data-brand");
+    if (key) validBrands[key] = true;
   });
 
+  function isValidBrand(brand) {
+    return typeof brand === "string" && brand.length > 0 && Object.prototype.hasOwnProperty.call(validBrands, brand) && validBrands[brand] === true;
+  }
+
   function selectBrand(brand, updateUrl, focusTab) {
-    if (!validBrands[brand]) return;
+    if (!isValidBrand(brand)) return;
     tabs.forEach(function (btn) {
       var active = btn.getAttribute("data-brand") === brand;
       btn.setAttribute("aria-selected", active ? "true" : "false");
@@ -47,9 +52,9 @@
       try {
         fromStore = window.localStorage.getItem("kura_guide_brand") || "";
       } catch (_) {}
-      if (fromQuery && validBrands[fromQuery]) initial = fromQuery;
-      else if (fromHash && validBrands[fromHash]) initial = fromHash;
-      else if (fromStore && validBrands[fromStore]) initial = fromStore;
+      if (isValidBrand(fromQuery)) initial = fromQuery;
+      else if (isValidBrand(fromHash)) initial = fromHash;
+      else if (isValidBrand(fromStore)) initial = fromStore;
     } catch (_) {}
 
     selectBrand(initial, false, false);

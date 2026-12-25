@@ -328,7 +328,7 @@
 </section>
 
 <section id="troubleshooting">
-  <div class="sec-head"><span class="sec-eyebrow">ステップ 2 · つまずいたときは</span><h2>よくある初心者トラブル解決</h2><p>初回接続の疑問のほとんどは次の4つで解決できます。ルーターのブリッジ変更など難しい作業は不要です。</p></div>
+  <div class="sec-head"><span class="sec-eyebrow">ステップ 2 · つまずいたときは</span><h2>よくある初心者トラブル解決</h2><p>初回接続でよく寄せられる4つの疑問をまとめました。ルーターのブリッジ変更など難しい作業は不要です。</p></div>
   <div class="trouble-grid">
     <article class="trouble-card">
       <div><span class="mock-pill blue">二重ルーター / 別サブネット</span></div>
@@ -417,10 +417,11 @@
       <div class="code-wrap">
         <div class="code-bar"><span>ターミナル導入コマンド（Immich 公式フロー）</span><button type="button" class="copy-btn" data-copy-target="code-immich" data-copied-label="コピー完了 ✓">コピー</button></div>
         <pre><code id="code-immich">mkdir -p ./immich-app &amp;&amp; cd ./immich-app
-REL=https://github.com/immich-app/immich/releases/latest/download
-curl -fsSL &quot;$REL/docker-compose.yml&quot; -o docker-compose.yml
+GH=https://github.com/immich-app/immich
+REL=&quot;$GH/releases/latest/download&quot;
+curl -fsSLO &quot;$REL/docker-compose.yml&quot;
 curl -fsSL &quot;$REL/example.env&quot; -o .env
-# Edit .env -&gt; UPLOAD_LOCATION=/volume1/Media/Immich
+# .env: UPLOAD_LOCATION=/volume1/Media/Immich
 docker compose up -d</code></pre>
       </div>
       <ul class="engine-list"><li><strong>保存先設定：</strong>公式の <code>docker-compose.yml</code> と <code>.env</code> を取得し、<code>.env</code> の <code>UPLOAD_LOCATION</code> を NAS の保存先へ変更します（既存フォルダは External Library としてマウント可能）。</li><li><strong>Kura への登録：</strong>起動後、Kura「設定 → 詳細 → Immich」に <code>http://192.168.1.100:2283</code>（または <code>https://photos.example.com</code>）とログイン情報を入力します。</li></ul>

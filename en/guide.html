@@ -328,7 +328,7 @@
 </section>
 
 <section id="troubleshooting">
-  <div class="sec-head"><span class="sec-eyebrow">Step 2 · Quick fixes</span><h2>Beginner Troubleshooting</h2><p>Most first-time connection hiccups come down to one of these four settings—no router rewiring required.</p></div>
+  <div class="sec-head"><span class="sec-eyebrow">Step 2 · Quick fixes</span><h2>Beginner Troubleshooting</h2><p>Here are the four most common first-time connection questions—solved without rewiring your router.</p></div>
   <div class="trouble-grid">
     <article class="trouble-card">
       <div><span class="mock-pill blue">Dual Routers / Subnets</span></div>
@@ -417,10 +417,11 @@
       <div class="code-wrap">
         <div class="code-bar"><span>Quick-start terminal commands (Official Immich flow)</span><button type="button" class="copy-btn" data-copy-target="code-immich" data-copied-label="Copied ✓">Copy snippet</button></div>
         <pre><code id="code-immich">mkdir -p ./immich-app &amp;&amp; cd ./immich-app
-REL=https://github.com/immich-app/immich/releases/latest/download
-curl -fsSL &quot;$REL/docker-compose.yml&quot; -o docker-compose.yml
+GH=https://github.com/immich-app/immich
+REL=&quot;$GH/releases/latest/download&quot;
+curl -fsSLO &quot;$REL/docker-compose.yml&quot;
 curl -fsSL &quot;$REL/example.env&quot; -o .env
-# Edit .env -&gt; UPLOAD_LOCATION=/volume1/Media/Immich
+# .env: UPLOAD_LOCATION=/volume1/Media/Immich
 docker compose up -d</code></pre>
       </div>
       <ul class="engine-list"><li><strong>Storage path:</strong> Download the official <code>docker-compose.yml</code> and <code>.env</code>, set <code>UPLOAD_LOCATION</code> in <code>.env</code> to your NAS volume, and optionally mount existing photo folders as an External Library.</li><li><strong>Connect in Kura:</strong> Open Settings → Advanced → Immich and enter <code>http://192.168.1.100:2283</code> (or <code>https://photos.example.com</code>) with your credentials.</li></ul>

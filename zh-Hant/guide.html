@@ -41,7 +41,7 @@
       <div class="ui-mock" aria-hidden="true">
         <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">DSM 網路介面 / DS finder</span></div>
         <div class="mock-body">
-          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>網路 → 網路介面 → LAN 1</span></span><span class="mock-pill">千兆已連線</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>網路 → 網路介面 → LAN 1</span></span><span class="mock-pill">已連線 ✓</span></div>
           <div class="mock-kv">
             <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
             <div class="mock-ip">192.168.1.100</div>
@@ -194,7 +194,7 @@
       <div class="ui-mock" aria-hidden="true">
         <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">極空間 · Samba 連線資訊</span></div>
         <div class="mock-body">
-          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>同頁底部顯示 IP 與帳號名稱</span></span><span class="mock-pill">請一併記下帳號</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>同頁顯示 IP 與帳號名稱</span></span><span class="mock-pill">記下帳號 ✓</span></div>
           <div class="mock-kv">
             <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
             <div class="mock-ip">192.168.1.100</div>
@@ -328,7 +328,7 @@
 </section>
 
 <section id="troubleshooting">
-  <div class="sec-head"><span class="sec-eyebrow">第二步 · 遇到問題不用慌</span><h2>高頻新手排障專區</h2><p>90% 的首次連線疑問都集中在這 4 個場景，無需改動家裡複雜的路由器架構即可解決。</p></div>
+  <div class="sec-head"><span class="sec-eyebrow">第二步 · 遇到問題不用慌</span><h2>高頻新手排障專區</h2><p>首次連線最常見的 4 個連線疑問都在這裡，無需改動家裡複雜的路由器架構即可解決。</p></div>
   <div class="trouble-grid">
     <article class="trouble-card">
       <div><span class="mock-pill blue">雙路由 / 跨網段</span></div>
@@ -417,10 +417,11 @@
       <div class="code-wrap">
         <div class="code-bar"><span>終端機一鍵部署指令（Immich 官方標準流程）</span><button type="button" class="copy-btn" data-copy-target="code-immich" data-copied-label="已複製 ✓">複製設定</button></div>
         <pre><code id="code-immich">mkdir -p ./immich-app &amp;&amp; cd ./immich-app
-REL=https://github.com/immich-app/immich/releases/latest/download
-curl -fsSL &quot;$REL/docker-compose.yml&quot; -o docker-compose.yml
+GH=https://github.com/immich-app/immich
+REL=&quot;$GH/releases/latest/download&quot;
+curl -fsSLO &quot;$REL/docker-compose.yml&quot;
 curl -fsSL &quot;$REL/example.env&quot; -o .env
-# Edit .env -&gt; UPLOAD_LOCATION=/volume1/Media/Immich
+# .env: UPLOAD_LOCATION=/volume1/Media/Immich
 docker compose up -d</code></pre>
       </div>
       <ul class="engine-list"><li><strong>儲存路徑設定：</strong>下載官方 <code>docker-compose.yml</code> 與 <code>.env</code> 後，將 <code>.env</code> 中的 <code>UPLOAD_LOCATION</code> 指向 NAS 資料碟目錄（既有照片庫可作為 External Library 掛載）。</li><li><strong>填入藏閣：</strong>容器啟動後，於藏閣「設定 → 進階 / 可選加速引擎 → Immich」填入 <code>http://192.168.1.100:2283</code>（或 HTTPS 網域 <code>https://photos.example.com</code>）與登入資訊即可。</li></ul>
