@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAS 連線與進階設定圖文教程 · 藏閣 · Kura</title><meta name="description" content="群暉 Synology、飛牛 fnOS、綠聯、極空間、威聯通與通用 SMB/WebDAV 3 步圖文連線指南，含雙路由排障與 Navidrome、Immich 一鍵部署範本。">
+<link rel="alternate" hreflang="zh-Hans" href="../guide.html">
+<link rel="alternate" hreflang="zh-Hant" href="guide.html">
+<link rel="alternate" hreflang="en" href="../en/guide.html">
+<link rel="alternate" hreflang="ja" href="../ja/guide.html">
+<link rel="alternate" hreflang="x-default" href="../en/guide.html">
+<link rel="icon" href="../kura.png"><link rel="stylesheet" href="../kura.css"></head>
+<body><header><nav><a class="brand" href="../index.html"><img alt="" src="../kura.png" width="32" height="32">藏閣 · Kura</a><a href="../setup.html">連線指南</a><a href="guide.html" aria-current="page">圖文教程</a><a href="../support.html">技術支援</a><details class="lang-menu"><summary>繁中</summary><div class="lang-popover"><a href="../guide.html" lang="zh-Hans">简体中文</a><a href="guide.html" lang="zh-Hant" aria-current="page">繁體中文</a><a href="../en/guide.html" lang="en">English</a><a href="../ja/guide.html" lang="ja">日本語</a></div></details></nav></header>
+<main><div class="guide">
+<div class="intro"><strong>約 3 分鐘 · 零門檻圖文指南</strong><h1>連上家裡的 NAS，三步就好。</h1><p>無需折騰連接埠與複雜術語。點選你家的設備品牌，開啟檔案共用、記下區域網路 IP、在藏閣選定媒體父目錄，影視、音樂、相簿與書漫即刻自動就位。</p></div>
+<div class="guide-bar">
+  <div class="jump-links"><a href="#brands">① 6 品牌連線圖解</a><a href="#troubleshooting">② 高頻新手排障</a><a href="#advanced">③ Navidrome &amp; Immich 進階</a></div>
+  <div class="lang-pills" aria-label="Language"><a href="../guide.html" lang="zh-Hans">简体中文</a><a href="guide.html" lang="zh-Hant" aria-current="page">繁體中文</a><a href="../en/guide.html" lang="en">English</a><a href="../ja/guide.html" lang="ja">日本語</a></div>
+</div>
+
+<section id="brands">
+  <div class="sec-head"><span class="sec-eyebrow">第一步 · 按品牌看圖操作</span><h2>6 品牌 3 步極簡連線圖解</h2><p>點選上方品牌膠囊切換對應系統介面示意。家裡區域網路推薦直接用 SMB；已有 HTTPS WebDAV 位址也可直接填入。</p></div>
+  <div class="brand-tabs" role="tablist" aria-label="6 品牌 3 步極簡連線圖解"><button type="button" role="tab" class="brand-tab" id="tab-synology" aria-controls="panel-synology" aria-selected="true" tabindex="0" data-brand="synology"><span>群暉 Synology</span><small>DSM 7.x</small></button><button type="button" role="tab" class="brand-tab" id="tab-fnos" aria-controls="panel-fnos" aria-selected="false" tabindex="-1" data-brand="fnos"><span>飛牛 fnOS</span><small>fnOS App / Web</small></button><button type="button" role="tab" class="brand-tab" id="tab-ugreen" aria-controls="panel-ugreen" aria-selected="false" tabindex="-1" data-brand="ugreen"><span>綠聯 UGREEN</span><small>UGOS Pro</small></button><button type="button" role="tab" class="brand-tab" id="tab-zspace" aria-controls="panel-zspace" aria-selected="false" tabindex="-1" data-brand="zspace"><span>極空間 ZSpace</span><small>ZOS 系統</small></button><button type="button" role="tab" class="brand-tab" id="tab-qnap" aria-controls="panel-qnap" aria-selected="false" tabindex="-1" data-brand="qnap"><span>威聯通 QNAP</span><small>QTS / QuTS</small></button><button type="button" role="tab" class="brand-tab" id="tab-generic" aria-controls="panel-generic" aria-selected="false" tabindex="-1" data-brand="generic"><span>通用 SMB &amp; WebDAV</span><small>軟路由 / PC / WebDAV</small></button></div>
+  <div class="brand-panel" role="tabpanel" id="panel-synology" aria-labelledby="tab-synology" data-brand="synology">
+  <div class="brand-banner">
+    <h3>群暉 Synology（DSM 7.x）</h3>
+    <span class="brand-tag">支援 SMB 直連與 DSM 兩步驗證記住裝置</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>開啟 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">DSM 控制台</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">控制台</span> › <span class="mock-crumb">檔案服務</span> › <span class="mock-crumb">SMB</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>啟用 SMB 服務</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>共用資料夾 › Media</span><span class="mock-pill">讀取權限 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">在電腦開啟群暉 DSM「控制台 → 檔案服務 → SMB」，勾選「啟用 SMB 服務」並套用；於「共用資料夾」確認帳號具備媒體目錄讀取權限（若用 WebDAV 可於套件中心安裝 WebDAV Server 並開啟 HTTPS）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看區域網路 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">DSM 網路介面 / DS finder</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>網路 → 網路介面 → LAN 1</span></span><span class="mock-pill">千兆已連線</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">子網路遮罩 255.255.255.0（亦可於手機 DS finder 查看）</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">開啟「控制台 → 網路 → 網路介面」（或手機 DS finder），記下區域網路 IPv4 位址（例如 <code>192.168.1.100</code>）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏閣連線並選父目錄</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏閣 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已連線</span></div>
+          <div class="mock-folder"><span>📁 /Media（選父目錄）</span><span class="mock-pill blue">自動遞迴辨識</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影視</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音樂</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相簿</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 書漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">開啟藏閣點選自動發現的群暉（未掃到可直接填 <code>192.168.1.100</code>），輸入帳號密碼連線後，直接勾選存放媒體的<strong>父目錄</strong>（如 <code>/Media</code>），藏閣會自動遞迴辨識裡面的影視、音樂、相簿與書漫。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-fnos" aria-labelledby="tab-fnos" data-brand="fnos" hidden>
+  <div class="brand-banner">
+    <h3>飛牛私有雲 fnOS</h3>
+    <span class="brand-tag">原生 SMB / WebDAV 一鍵開啟</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>開啟 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">fnOS 系統設定</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">系統設定</span> › <span class="mock-crumb">檔案共用協定</span> › <span class="mock-crumb">SMB</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>SMB 檔案共用</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>可見資料夾 › Media</span><span class="mock-pill">已勾選 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">開啟飛牛 App 或網頁後台「系統設定 → 檔案共用協定 → SMB」，開啟開關，並在共用權限中確認影音、相簿與書漫資料夾已勾選授權。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看區域網路 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">fnOS 裝置資訊 / 網路設定</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>系統設定 → 網路設定 → 網口 1</span></span><span class="mock-pill">區域網路在線</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">若用 WebDAV，也可複製頁面顯示的 HTTPS 位址</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">在飛牛 App「裝置資訊」或網頁「網路設定」查看區域網路 IP 位址（例如 <code>192.168.1.100</code>）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏閣連線並選父目錄</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏閣 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已連線</span></div>
+          <div class="mock-folder"><span>📁 /Media（選父目錄）</span><span class="mock-pill blue">自動遞迴辨識</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影視</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音樂</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相簿</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 書漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏閣點選發現的飛牛裝置（或手動輸入 <code>192.168.1.100</code>），以飛牛帳號密碼登入後選擇媒體<strong>父目錄</strong>，四類媒體庫即會自動遞迴歸類完成。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-ugreen" aria-labelledby="tab-ugreen" data-brand="ugreen" hidden>
+  <div class="brand-banner">
+    <h3>綠聯私有雲 UGREEN（UGOS Pro）</h3>
+    <span class="brand-tag">手機綠聯雲 App 即可全程設定</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>開啟 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">綠聯雲 · 控制台</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">控制台</span> › <span class="mock-crumb">檔案服務</span> › <span class="mock-crumb">SMB</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>啟用 SMB 服務</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>使用者權限 › Media</span><span class="mock-pill">可讀寫 / 唯讀 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">開啟綠聯雲 App 或電腦端「控制台 → 檔案服務 → SMB」，開啟 SMB 服務並儲存；確認登入帳號擁有媒體共用資料夾的存取權限。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看區域網路 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">綠聯雲 · 網路設定</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>控制台 → 網路設定 → LAN</span></span><span class="mock-pill">已連線</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">建議於路由器綁定固定 DHCP 區網位址</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">在「控制台 → 網路設定」中查看綠聯 NAS 的區域網路 IPv4 位址（例如 <code>192.168.1.100</code>）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏閣連線並選父目錄</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏閣 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已連線</span></div>
+          <div class="mock-folder"><span>📁 /Media（選父目錄）</span><span class="mock-pill blue">自動遞迴辨識</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影視</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音樂</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相簿</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 書漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏閣點選綠聯裝置或直接填入 <code>192.168.1.100</code>，輸入帳號密碼連線，勾選總媒體<strong>父目錄</strong>後即可自動遞迴辨識影視、音樂、相簿與書漫。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-zspace" aria-labelledby="tab-zspace" data-brand="zspace" hidden>
+  <div class="brand-banner">
+    <h3>極空間 ZSpace（請使用獨立 Samba 密碼）</h3>
+    <span class="brand-tag">Samba 使用獨立密碼而非手機驗證碼</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>開啟 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">極空間 · 檔案及共用服務</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">系統設定</span> › <span class="mock-crumb">檔案及共用服務</span> › <span class="mock-crumb">Samba</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>開啟 Samba (SMB)</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>Samba 獨立密碼</span><span class="mock-pill">已單獨設定 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">開啟極空間 App「系統設定 → 檔案及共用服務 → Samba（SMB）」，開啟服務並<strong>設定獨立的 Samba 存取密碼</strong>（SMB 不用手機簡訊登入）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看區域網路 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">極空間 · Samba 連線資訊</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>同頁底部顯示 IP 與帳號名稱</span></span><span class="mock-pill">請一併記下帳號</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">Samba 帳號範例：zspace_family</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">就在同一頁 Samba 設定（或「網路設定」）中，同時記下極空間顯示的<strong>區域網路 IP</strong>（如 <code>192.168.1.100</code>）與 <strong>Samba 帳號名稱</strong>。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏閣連線並選父目錄</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏閣 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已連線</span></div>
+          <div class="mock-folder"><span>📁 /Media（選父目錄）</span><span class="mock-pill blue">自動遞迴辨識</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影視</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音樂</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相簿</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 書漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏閣點選極空間或輸入 <code>192.168.1.100</code>，填入剛才看到的 Samba 帳號與獨立 Samba 密碼，連線後選定媒體<strong>父目錄</strong>即可自動遞迴辨識全部收藏。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-qnap" aria-labelledby="tab-qnap" data-brand="qnap" hidden>
+  <div class="brand-banner">
+    <h3>威聯通 QNAP（QTS / QuTS hero）</h3>
+    <span class="brand-tag">標準微軟網路 SMB 2/3 高速直連</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>開啟 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">QTS 控制台</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">控制台</span> › <span class="mock-crumb">網路與檔案服務</span> › <span class="mock-crumb">微軟網路</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>啟用微軟網路 (SMB)</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>共用資料夾權限 › Media</span><span class="mock-pill">已套用 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">在 QTS 後台開啟「控制台 → 網路與檔案服務 → Win/Mac/NFS/WebDAV → 微軟網路」，勾選啟用檔案服務並點擊「套用」（亦可在 WebDAV 分頁啟用 HTTPS）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看區域網路 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">網路與虛擬交換器 / Qfinder</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>網路與虛擬交換器 → 介面</span></span><span class="mock-pill">Adapter 1 在線</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">亦可於手機 Qmanager 首頁查看 IP</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">於「網路與虛擬交換器」或手機 Qmanager / 電腦 Qfinder Pro 查到威聯通區域網路 IP（例如 <code>192.168.1.100</code>）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏閣連線並選父目錄</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏閣 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已連線</span></div>
+          <div class="mock-folder"><span>📁 /Media（選父目錄）</span><span class="mock-pill blue">自動遞迴辨識</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影視</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音樂</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相簿</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 書漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏閣點選威聯通裝置或填入 <code>192.168.1.100</code>，輸入具備共用資料夾讀取權限的帳號密碼，選擇媒體<strong>父目錄</strong>即可自動遞迴辨識影視、音樂、相簿與書漫。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-generic" aria-labelledby="tab-generic" data-brand="generic" hidden>
+  <div class="brand-banner">
+    <h3>通用 SMB &amp; 標準 HTTPS WebDAV（TrueNAS / Unraid / OpenWrt / 電腦共用）</h3>
+    <span class="brand-tag">區域網路 SMB 或完整 HTTPS WebDAV 均支援</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>開啟 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">SMB / WebDAV 檔案服務</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">檔案共用</span> › <span class="mock-crumb">SMB v2/v3</span> › <span class="mock-crumb">或 HTTPS WebDAV</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>開啟 SMB 或 WebDAV</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>建議日常使用唯讀帳號</span><span class="mock-pill">安全就緒 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">在 TrueNAS、Unraid、OpenWrt、macOS「檔案共享」或自建儲存中開啟 SMB（Samba）或 HTTPS WebDAV，並授予媒體目錄讀取權限（僅照片備份目標目錄需寫入權限）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看區域網路 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">裝置網路頁 / 路由器清單</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>區域網路 IP 或 WebDAV 完整 URL</span></span><span class="mock-pill">二選一即可</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">WebDAV 範例：https://nas.example.com:5006/media</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">在裝置後台或家用路由器 App 的連線清單找到區域網路 IP（如 <code>192.168.1.100</code>）；若使用標準 WebDAV，請複製含路徑的完整 <code>https://nas.example.com:5006/media</code> 位址。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏閣連線並選父目錄</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏閣 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已連線</span></div>
+          <div class="mock-folder"><span>📁 /Media（選父目錄）</span><span class="mock-pill blue">自動遞迴辨識</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影視</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音樂</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相簿</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 書漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏閣點擊發現的裝置，或展開手動位址欄選擇「其他 SMB / WebDAV NAS」填入 IP 或完整 HTTPS 位址，登入後選定媒體<strong>父目錄</strong>，自動遞迴辨識四大媒體庫。</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="troubleshooting">
+  <div class="sec-head"><span class="sec-eyebrow">第二步 · 遇到問題不用慌</span><h2>高頻新手排障專區</h2><p>90% 的首次連線疑問都集中在這 4 個場景，無需改動家裡複雜的路由器架構即可解決。</p></div>
+  <div class="trouble-grid">
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">雙路由 / 跨網段</span></div>
+      <h3>① 家裡雙路由 / 跨網段自動掃描不到怎麼辦？</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="topo-line">
+          <span class="topo-node"><span>手機連二級路由 Wi-Fi</span><small>192.168.2.20</small></span>
+          <span class="topo-arrow">直接手填 IP 免改橋接 ✓ →</span>
+          <span class="topo-node"><span>主路由下的 NAS</span><small>192.168.1.100</small></span>
+        </div>
+        <div class="mock-sub">自動探索（mDNS 廣播）無法跨越路由器網段 · 藏閣空掃 3 秒會自動展開手填框</div>
+      </div>
+      <p>當數據機或主路由下又接了一台房間路由器（例如手機分配在 <code>192.168.2.x</code>，而 NAS 接在上層 <code>192.168.1.100</code>），區網自動廣播天然會被二級路由隔離。<strong>完全不需要改路由器橋接模式</strong>——直接在藏閣位址欄手動填入 NAS 的 <code>192.168.1.100</code> 點連線，二級路由會自動向上轉發直連。</p>
+    </article>
+
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">iOS 權限開關</span></div>
+      <h3>② iOS「區域網路」權限開啟路徑</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="mock-crumbs"><span class="mock-crumb">iPhone 設定</span> › <span class="mock-crumb">App</span> › <span class="mock-crumb">藏閣 (Kura)</span></div>
+        <div class="mock-row"><span class="mock-row-main"><span>區域網路（Local Network）</span></span><span style="display:inline-flex;align-items:center;gap:6px"><span class="mock-pill">已允許</span><span class="mock-switch"></span></span></div>
+      </div>
+      <p>首次彈窗若誤點「不允許」，iOS 會攔截區網掃描與 <code>192.168.x.x</code> 直連。請開啟系統<strong>「設定 → App → 藏閣」</strong>（iOS 17 可於「設定 → 隱私權與安全性 → 區域網路」）將<strong>「區域網路」</strong>開關打開，返回藏閣即可立即連上。同時請確認手機未連入「訪客 Wi-Fi」。</p>
+    </article>
+
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">群暉 2FA 驗證</span></div>
+      <h3>③ 群暉開啟兩步驗證（2FA）後如何輸入動態碼並記住裝置？</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="mock-sub" style="text-align:center;font-weight:600">藏閣 · 兩步驗證（6 位動態碼）</div>
+        <div class="otp-boxes"><span class="otp-box">4</span><span class="otp-box">8</span><span class="otp-box">2</span><span class="otp-box">9</span><span class="otp-box">1</span><span class="otp-box">6</span></div>
+        <div style="text-align:center"><span class="mock-pill">✓ 驗證一次自動記住此裝置（存入系統鑰匙圈）</span></div>
+      </div>
+      <p>在家用區網 <code>192.168.1.100</code> 走純 SMB 協定時，無需兩步驗證碼即可直連；當透過群暉 DSM 介面或遠端連線觸發兩步驗證（OTP）時，藏閣會自動彈出驗證視窗——開啟手機驗證器輸入當前 <strong>6 位動態碼</strong>即可，驗證成功後藏閣會自動記住本機，後續免重複輸入。</p>
+    </article>
+
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">外網 5G 安全存取</span></div>
+      <h3>④ 外網 5G 遠端存取安全建議（WebDAV HTTPS 反向代理）</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="topo-line">
+          <span class="topo-node"><span>5G 行動網路</span><small>iPhone / iPad</small></span>
+          <span class="topo-arrow">🔒 HTTPS 加密反代 ▶</span>
+          <span class="topo-node"><span>WebDAV 閘道</span><small>nas.example.com</small></span>
+        </div>
+        <div><span class="mock-pill danger">✕ 嚴禁在路由器把 SMB 445 連接埠直接暴露到公網</span></div>
+      </div>
+      <p>切勿將 SMB（445 埠）直接映射公網。外出使用 5G 存取媒體庫時，推薦設定具合法 TLS 憑證的 <strong>WebDAV HTTPS 反向代理</strong>（例如 <code>https://nas.example.com:5006/media</code>，標準反代可於手動連線頁選「其他 SMB / WebDAV NAS」填入完整 HTTPS 位址），或搭配 Tailscale / WireGuard 虛擬區網安全回家。</p>
+    </article>
+  </div>
+</section>
+
+<section id="advanced">
+  <div class="sec-head"><span class="sec-eyebrow">第三步 · 進階玩家可選加速引擎</span><h2>Navidrome 與 Immich 一鍵部署指南（可選）</h2><p>秉持「把複雜留給自己，簡單留給使用者」的原則，這兩套引擎完全可選，折疊在藏閣「設定 → 進階 / 可選加速引擎」中。</p></div>
+  <div class="note-banner"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><p><strong>新手無需折騰：</strong>日常家庭看片、聽歌、看相簿與讀漫畫，前面設好的<strong>單一 SMB 或 WebDAV 就已完整支援</strong>。只有當你擁有數萬首無損曲庫、或需要伺服器端 AI 相簿檢索時，才推薦按需部署以下容器。</p></div>
+  <div class="engine-grid">
+    <article class="engine-card">
+      <div class="engine-head"><h3>Navidrome 音樂加速引擎</h3><span class="mock-pill">解鎖端內刪歌 + 即時歌詞</span></div>
+      <p>面向大型無損音樂庫的輕量開源伺服器。使用下方標準 Docker Compose 範本部署，開箱打通藏閣進階音樂體驗：</p>
+      <div class="code-wrap">
+        <div class="code-bar"><span>docker-compose.yml（Navidrome 標準範本）</span><button type="button" class="copy-btn" data-copy-target="code-navidrome" data-copied-label="已複製 ✓">複製設定</button></div>
+        <pre><code id="code-navidrome">services:
+  navidrome:
+    image: deluan/navidrome:latest
+    container_name: navidrome
+    restart: unless-stopped
+    ports:
+      - &quot;4533:4533&quot;
+    environment:
+      ND_SCANSCHEDULE: 1h
+      ND_LOGLEVEL: info
+      # 關鍵：回報真實檔案路徑，開箱支援藏閣端內刪歌與即時歌詞
+      ND_SUBSONIC_DEFAULTREPORTREALPATH: &quot;true&quot;
+    volumes:
+      - &quot;/volume1/docker/navidrome:/data&quot;
+      # 掛載與 SMB 對應的音樂目錄（需端內刪歌請保持讀寫；僅聽歌可加 :ro）
+      - &quot;/volume1/Media/Music:/music&quot;</code></pre>
+      </div>
+      <ul class="engine-list"><li><strong>關鍵環境變數：</strong><code>ND_SUBSONIC_DEFAULTREPORTREALPATH: "true"</code> 讓伺服器回報音訊真實路徑，搭配藏閣已連線的 NAS 權限，<strong>開箱支援在藏閣端內直接刪除歌曲，並自動讀取同目錄即時歌詞（.lrc）</strong>。</li><li><strong>卷掛載建議：</strong>將主機真實音樂資料夾（如 <code>/volume1/Media/Music</code>）掛載至容器 <code>/music</code>，與 SMB 共用路徑對應；若需端內刪歌請勿加上 <code>:ro</code> 唯讀後綴。</li><li><strong>填入藏閣：</strong>啟動後在藏閣「設定 → 進階 / 可選加速引擎 → Navidrome」填入 <code>http://192.168.1.100:4533</code>（外網請走 HTTPS 反代如 <code>https://music.example.com</code>）與帳號密碼。</li></ul>
+      <p><a href="https://www.navidrome.org/docs/installation/" target="_blank" rel="noopener">Navidrome 官方安裝文件 ↗</a></p>
+    </article>
+
+    <article class="engine-card">
+      <div class="engine-head"><h3>Immich 相簿加速引擎</h3><span class="mock-pill blue">海量照片時間軸與 AI 檢索</span></div>
+      <p>面向數萬張家庭照片與原況照片（Live Photo）的高效能自託管相簿服務，官方推薦以 Docker Compose 一鍵部署：</p>
+      <div class="code-wrap">
+        <div class="code-bar"><span>終端機一鍵部署指令（Immich 官方標準流程）</span><button type="button" class="copy-btn" data-copy-target="code-immich" data-copied-label="已複製 ✓">複製設定</button></div>
+        <pre><code id="code-immich">mkdir -p ./immich-app &amp;&amp; cd ./immich-app
+REL=https://github.com/immich-app/immich/releases/latest/download
+curl -fsSL &quot;$REL/docker-compose.yml&quot; -o docker-compose.yml
+curl -fsSL &quot;$REL/example.env&quot; -o .env
+# Edit .env -&gt; UPLOAD_LOCATION=/volume1/Media/Immich
+docker compose up -d</code></pre>
+      </div>
+      <ul class="engine-list"><li><strong>儲存路徑設定：</strong>下載官方 <code>docker-compose.yml</code> 與 <code>.env</code> 後，將 <code>.env</code> 中的 <code>UPLOAD_LOCATION</code> 指向 NAS 資料碟目錄（既有照片庫可作為 External Library 掛載）。</li><li><strong>填入藏閣：</strong>容器啟動後，於藏閣「設定 → 進階 / 可選加速引擎 → Immich」填入 <code>http://192.168.1.100:2283</code>（或 HTTPS 網域 <code>https://photos.example.com</code>）與登入資訊即可。</li></ul>
+      <p><a href="https://docs.immich.app/install/docker-compose/" target="_blank" rel="noopener">Immich 官方 Docker Compose 部署指南 ↗</a></p>
+    </article>
+  </div>
+</section>
+
+<p style="margin-top:36px">還有其他連線疑問？ <a href="../support.html">前往技術支援與常見問答 ›</a></p>
+</div></main>
+<footer><a href="../index.html">首頁</a> <a href="../setup.html">連線指南</a> <a href="guide.html">圖文教程</a> <a href="../support.html">技術支援</a> <a href="../privacy.html">隱私權政策</a> <a href="mailto:support@bytetiao.com">support@bytetiao.com</a></footer>
+<script src="../guide.js"></script></body></html>

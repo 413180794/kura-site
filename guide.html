@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAS 连接与进阶配置图文教程 · 藏阁 · Kura</title><meta name="description" content="群晖、飞牛 fnOS、绿联、极空间、威联通与通用 SMB/WebDAV 3 步图文连接指南，含双路由排障与 Navidrome、Immich 一键部署模板。">
+<link rel="alternate" hreflang="zh-Hans" href="guide.html">
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant/guide.html">
+<link rel="alternate" hreflang="en" href="en/guide.html">
+<link rel="alternate" hreflang="ja" href="ja/guide.html">
+<link rel="alternate" hreflang="x-default" href="en/guide.html">
+<link rel="icon" href="kura.png"><link rel="stylesheet" href="kura.css"></head>
+<body><header><nav><a class="brand" href="./"><img alt="" src="kura.png" width="32" height="32">藏阁 · Kura</a><a href="setup.html">连接指南</a><a href="guide.html" aria-current="page">图文教程</a><a href="support.html">技术支持</a><details class="lang-menu"><summary>简中</summary><div class="lang-popover"><a href="guide.html" lang="zh-Hans" aria-current="page">简体中文</a><a href="zh-Hant/guide.html" lang="zh-Hant">繁體中文</a><a href="en/guide.html" lang="en">English</a><a href="ja/guide.html" lang="ja">日本語</a></div></details></nav></header>
+<main><div class="guide">
+<div class="intro"><strong>约 3 分钟 · 零门槛图文指南</strong><h1>连上家里的 NAS，三步就好。</h1><p>无需折腾端口和复杂术语。选一下你家的设备品牌，开启文件共享、记下局域网 IP、在藏阁选定媒体父目录，影视、音乐、相册和书漫即刻自动就位。</p></div>
+<div class="guide-bar">
+  <div class="jump-links"><a href="#brands">① 6 品牌连接图解</a><a href="#troubleshooting">② 高频新手排障</a><a href="#advanced">③ Navidrome &amp; Immich 进阶</a></div>
+  <div class="lang-pills" aria-label="Language"><a href="guide.html" lang="zh-Hans" aria-current="page">简体中文</a><a href="zh-Hant/guide.html" lang="zh-Hant">繁體中文</a><a href="en/guide.html" lang="en">English</a><a href="ja/guide.html" lang="ja">日本語</a></div>
+</div>
+
+<section id="brands">
+  <div class="sec-head"><span class="sec-eyebrow">第一步 · 按品牌看图操作</span><h2>6 品牌 3 步极简连接图解</h2><p>点击上方品牌胶囊切换对应系统界面示意。家里局域网推荐直接用 SMB；已有 HTTPS WebDAV 地址也可直接填入。</p></div>
+  <div class="brand-tabs" role="tablist" aria-label="6 品牌 3 步极简连接图解"><button type="button" role="tab" class="brand-tab" id="tab-synology" aria-controls="panel-synology" aria-selected="true" tabindex="0" data-brand="synology"><span>群晖 Synology</span><small>DSM 7.x</small></button><button type="button" role="tab" class="brand-tab" id="tab-fnos" aria-controls="panel-fnos" aria-selected="false" tabindex="-1" data-brand="fnos"><span>飞牛 fnOS</span><small>fnOS App / Web</small></button><button type="button" role="tab" class="brand-tab" id="tab-ugreen" aria-controls="panel-ugreen" aria-selected="false" tabindex="-1" data-brand="ugreen"><span>绿联 UGREEN</span><small>UGOS Pro</small></button><button type="button" role="tab" class="brand-tab" id="tab-zspace" aria-controls="panel-zspace" aria-selected="false" tabindex="-1" data-brand="zspace"><span>极空间 ZSpace</span><small>ZOS 系统</small></button><button type="button" role="tab" class="brand-tab" id="tab-qnap" aria-controls="panel-qnap" aria-selected="false" tabindex="-1" data-brand="qnap"><span>威联通 QNAP</span><small>QTS / QuTS</small></button><button type="button" role="tab" class="brand-tab" id="tab-generic" aria-controls="panel-generic" aria-selected="false" tabindex="-1" data-brand="generic"><span>通用 SMB &amp; WebDAV</span><small>软路由 / PC / WebDAV</small></button></div>
+  <div class="brand-panel" role="tabpanel" id="panel-synology" aria-labelledby="tab-synology" data-brand="synology">
+  <div class="brand-banner">
+    <h3>群晖 Synology（DSM 7.x）</h3>
+    <span class="brand-tag">支持 SMB 直连与 DSM 两步验证记住设备</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>开启 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">DSM 控制面板</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">控制面板</span> › <span class="mock-crumb">文件服务</span> › <span class="mock-crumb">SMB</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>启用 SMB 服务</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>共享文件夹 › Media</span><span class="mock-pill">读取权限 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">在电脑打开群晖 DSM「控制面板 → 文件服务 → SMB」，勾选「启用 SMB 服务」并点击应用；在「共享文件夹」确认你的账号对媒体目录有读取权限（如需 WebDAV，可在套件中心安装 WebDAV Server 并开启 HTTPS）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看局域网 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">DSM 网络界面 / DS finder</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>网络 → 网络界面 → LAN 1</span></span><span class="mock-pill">千兆已连接</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">子网掩码 255.255.255.0（也可在手机群晖管家查看）</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">打开「控制面板 → 网络 → 网络界面」（或手机 DS finder），记下局域网 IPv4 地址（例如 <code>192.168.1.100</code>）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏阁连接并选父目录</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏阁 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已连接</span></div>
+          <div class="mock-folder"><span>📁 /Media（选父目录）</span><span class="mock-pill blue">自动递归识别</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影视</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音乐</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相册</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 书漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">打开藏阁点选自动发现的群晖（没扫到就填 <code>192.168.1.100</code>），输入账号密码连接后，直接勾选存放媒体的<strong>父目录</strong>（如 <code>/Media</code>），藏阁会自动递归识别里面的影视、音乐、相册和书漫。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-fnos" aria-labelledby="tab-fnos" data-brand="fnos" hidden>
+  <div class="brand-banner">
+    <h3>飞牛私有云 fnOS</h3>
+    <span class="brand-tag">原生 SMB / WebDAV 一键开启</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>开启 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">fnOS 系统设置</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">系统设置</span> › <span class="mock-crumb">文件共享协议</span> › <span class="mock-crumb">SMB</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>SMB 文件共享</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>可见文件夹 › Media</span><span class="mock-pill">已勾选 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">打开飞牛 App 或网页后台「系统设置 → 文件共享协议 → SMB」，打开开关，并在共享范围中确认影音、相册或书漫所在的文件夹已勾选授权。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看局域网 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">fnOS 设备信息 / 网络设置</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>系统设置 → 网络设置 → 网口 1</span></span><span class="mock-pill">局域网在线</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">若用 WebDAV，也可复制页面显示的 HTTPS 地址</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">在飞牛 App「设备信息」或网页「网络设置」里查看飞牛的局域网 IP 地址（例如 <code>192.168.1.100</code>）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏阁连接并选父目录</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏阁 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已连接</span></div>
+          <div class="mock-folder"><span>📁 /Media（选父目录）</span><span class="mock-pill blue">自动递归识别</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影视</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音乐</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相册</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 书漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏阁点击发现的飞牛设备（或手动输入 <code>192.168.1.100</code>），用飞牛账号密码登录后选择媒体<strong>父目录</strong>，四类媒体库即会自动递归归类完成。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-ugreen" aria-labelledby="tab-ugreen" data-brand="ugreen" hidden>
+  <div class="brand-banner">
+    <h3>绿联私有云 UGREEN（UGOS Pro）</h3>
+    <span class="brand-tag">手机绿联云 App 即可全程配置</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>开启 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">绿联云 · 控制面板</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">控制面板</span> › <span class="mock-crumb">文件服务</span> › <span class="mock-crumb">SMB</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>启用 SMB 服务</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>用户权限 › Media</span><span class="mock-pill">可读写 / 只读 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">打开绿联云 App 或电脑端「控制面板 → 文件服务 → SMB」，开启 SMB 服务并保存；确认当前登录账号拥有媒体共享文件夹的访问权限。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看局域网 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">绿联云 · 网络设置</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>控制面板 → 网络设置 → LAN</span></span><span class="mock-pill">已连接</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">局域网固定 IP 建议在路由器绑定 DHCP 保留</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">在「控制面板 → 网络设置」中查看绿联 NAS 的局域网 IPv4 地址（例如 <code>192.168.1.100</code>）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏阁连接并选父目录</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏阁 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已连接</span></div>
+          <div class="mock-folder"><span>📁 /Media（选父目录）</span><span class="mock-pill blue">自动递归识别</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影视</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音乐</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相册</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 书漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏阁点选绿联设备或直接填入 <code>192.168.1.100</code>，输入绿联账号密码连接，勾选总媒体<strong>父目录</strong>后即可自动递归识别影视、音乐、相册与书漫。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-zspace" aria-labelledby="tab-zspace" data-brand="zspace" hidden>
+  <div class="brand-banner">
+    <h3>极空间 ZSpace（注意使用独立 Samba 密码）</h3>
+    <span class="brand-tag">Samba 使用独立密码而非手机验证码</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>开启 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">极空间 · 文件及共享服务</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">系统设置</span> › <span class="mock-crumb">文件及共享服务</span> › <span class="mock-crumb">Samba</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>开启 Samba (SMB)</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>Samba 独立密码</span><span class="mock-pill">已单独设置 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">打开极空间 App「系统设置 → 文件及共享服务 → Samba（SMB）」，开启服务并<strong>设置独立的 Samba 访问密码</strong>（极空间 SMB 不用手机号短信登录）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看局域网 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">极空间 · Samba 连接信息</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>同一页底部显示 IP 与账号名</span></span><span class="mock-pill">请一并记下账号</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">Samba 账号示例：zspace_family</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">就在同一页 Samba 设置（或「网络设置」）中，同时记下极空间显示的<strong>局域网 IP</strong>（如 <code>192.168.1.100</code>）与<strong>Samba 账号名</strong>。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏阁连接并选父目录</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏阁 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已连接</span></div>
+          <div class="mock-folder"><span>📁 /Media（选父目录）</span><span class="mock-pill blue">自动递归识别</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影视</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音乐</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相册</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 书漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏阁点选极空间或输入 <code>192.168.1.100</code>，填入刚才看到的 Samba 账号与独立 Samba 密码，连接后选定媒体<strong>父目录</strong>即可自动递归识别全部收藏。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-qnap" aria-labelledby="tab-qnap" data-brand="qnap" hidden>
+  <div class="brand-banner">
+    <h3>威联通 QNAP（QTS / QuTS hero）</h3>
+    <span class="brand-tag">标准微软网络 SMB 2/3 高速直连</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>开启 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">QTS 控制台</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">控制台</span> › <span class="mock-crumb">网络与文件服务</span> › <span class="mock-crumb">微软网络</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>启用微软网络 (SMB)</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>共享文件夹权限 › Media</span><span class="mock-pill">已套用 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">在 QTS 后台打开「控制台 → 网络与文件服务 → Win/Mac/NFS/WebDAV → 微软网络」，勾选启用文件服务并点击「套用」（也可在 WebDAV 页启用 HTTPS 服务）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看局域网 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">网络与虚拟交换机 / Qfinder</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>网络与虚拟交换机 → 介面</span></span><span class="mock-pill">Adapter 1 在线</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">也可在手机 QmanagerApp 首页查看 IP</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">在「网络与虚拟交换机」或手机 Qmanager / 电脑 Qfinder Pro 中查到威联通局域网 IP（例如 <code>192.168.1.100</code>）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏阁连接并选父目录</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏阁 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已连接</span></div>
+          <div class="mock-folder"><span>📁 /Media（选父目录）</span><span class="mock-pill blue">自动递归识别</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影视</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音乐</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相册</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 书漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏阁点选威联通设备或填入 <code>192.168.1.100</code>，输入具备共享目录读取权限的账号密码，选择媒体<strong>父目录</strong>即可自动递归识别影视、音乐、相册与书漫。</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-generic" aria-labelledby="tab-generic" data-brand="generic" hidden>
+  <div class="brand-banner">
+    <h3>通用 SMB &amp; 标准 HTTPS WebDAV（TrueNAS / Unraid / OpenWrt / 电脑共享）</h3>
+    <span class="brand-tag">局域网 SMB 或完整 HTTPS WebDAV 均支持</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>开启 SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">SMB / WebDAV 文件服务</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">文件共享</span> › <span class="mock-crumb">SMB v2/v3</span> › <span class="mock-crumb">或 HTTPS WebDAV</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>开启 SMB 或 WebDAV</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>推荐日常使用只读账号</span><span class="mock-pill">安全就绪 ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">在 TrueNAS、Unraid、OpenWrt、macOS「文件共享」或 Alist/自建存储中开启 SMB（Samba）或 HTTPS WebDAV，并为媒体目录分配读取权限（仅照片自动备份目录需写入权限）。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>查看局域网 IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">设备网络页 / 路由器列表</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>局域网 IP 或 WebDAV 完整 URL</span></span><span class="mock-pill">二选一即可</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">WebDAV 示例：https://nas.example.com:5006/media</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">在设备后台或家里路由器 App 的已连接设备列表中找到局域网 IP（如 <code>192.168.1.100</code>）；若连接标准 WebDAV，请复制包含路径的完整 <code>https://nas.example.com:5006/media</code> 地址。</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>藏阁连接并选父目录</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">藏阁 · Kura（iPhone / iPad）</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">已连接</span></div>
+          <div class="mock-folder"><span>📁 /Media（选父目录）</span><span class="mock-pill blue">自动递归识别</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 影视</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 音乐</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ 相册</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 书漫</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">回到藏阁点击发现的设备，或展开手动地址栏选择「其他 SMB / WebDAV NAS」填入 IP 或完整 HTTPS 地址，登录后选定媒体<strong>父目录</strong>，自动递归识别四大媒体库。</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="troubleshooting">
+  <div class="sec-head"><span class="sec-eyebrow">第二步 · 遇到问题不用慌</span><h2>高频新手排障专区</h2><p>90% 的首次连接疑问都集中在这 4 个场景，无需改动家里复杂的路由器结构即可解决。</p></div>
+  <div class="trouble-grid">
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">双路由 / 跨网段</span></div>
+      <h3>① 家里双路由 / 跨网段自动扫描不到怎么办？</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="topo-line">
+          <span class="topo-node"><span>手机连二级路由 Wi-Fi</span><small>192.168.2.20</small></span>
+          <span class="topo-arrow">直接手填 IP 免改桥接 ✓ →</span>
+          <span class="topo-node"><span>主路由下的 NAS</span><small>192.168.1.100</small></span>
+        </div>
+        <div class="mock-sub">自动发现（mDNS 广播）无法跨越路由器网段 · 藏阁空扫 3 秒会自动展开手填框</div>
+      </div>
+      <p>当光猫或主路由下又接了一台房间路由器（例如手机分配在 <code>192.168.2.x</code>，而 NAS 接在上级 <code>192.168.1.100</code>），局域网自动广播天然会被二级路由隔离。<strong>完全不需要改路由器桥接模式</strong>——直接在藏阁地址栏手动填入 NAS 的 <code>192.168.1.100</code> 点连接，二级路由会自动向上转发直连。</p>
+    </article>
+
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">iOS 权限开关</span></div>
+      <h3>② iOS「本地网络」权限开启路径</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="mock-crumbs"><span class="mock-crumb">iPhone 设置</span> › <span class="mock-crumb">App</span> › <span class="mock-crumb">藏阁 (Kura)</span></div>
+        <div class="mock-row"><span class="mock-row-main"><span>本地网络（Local Network）</span></span><span style="display:inline-flex;align-items:center;gap:6px"><span class="mock-pill">已允许</span><span class="mock-switch"></span></span></div>
+      </div>
+      <p>首次打开弹窗若误点「不允许」，iOS 会拦截所有局域网扫描与 <code>192.168.x.x</code> 直连。请打开系统<strong>「设置 → App → 藏阁」</strong>（iOS 17 可在「设置 → 隐私与安全性 → 本地网络」）将<strong>「本地网络」</strong>开关打开，返回藏阁即可立即连上。同时请确认手机未连入路由器的「访客 Wi-Fi」。</p>
+    </article>
+
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">群晖 2FA 验证</span></div>
+      <h3>③ 群晖开启两步验证（2FA）后如何输入动态码并记住设备？</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="mock-sub" style="text-align:center;font-weight:600">藏阁 · 两步验证（6 位动态码）</div>
+        <div class="otp-boxes"><span class="otp-box">4</span><span class="otp-box">8</span><span class="otp-box">2</span><span class="otp-box">9</span><span class="otp-box">1</span><span class="otp-box">6</span></div>
+        <div style="text-align:center"><span class="mock-pill">✓ 验证一次自动记住此设备（存入系统钥匙串）</span></div>
+      </div>
+      <p>在家里用局域网 <code>192.168.1.100</code> 走纯 SMB 协议时，无需输入两步验证码即可直连；当通过群晖 DSM 接口或远程连接触发两步验证（OTP）时，藏阁会自动弹出验证码窗口——打开手机身份验证器输入当前 <strong>6 位动态码</strong>即可，验证成功后藏阁会自动记住本机，后续免重复输入。</p>
+    </article>
+
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">外网 5G 安全访问</span></div>
+      <h3>④ 外网 5G 远程访问安全建议（WebDAV HTTPS 反向代理）</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="topo-line">
+          <span class="topo-node"><span>5G 移动网络</span><small>iPhone / iPad</small></span>
+          <span class="topo-arrow">🔒 HTTPS 加密反代 ▶</span>
+          <span class="topo-node"><span>WebDAV 网关</span><small>nas.example.com</small></span>
+        </div>
+        <div><span class="mock-pill danger">✕ 严禁在路由器把 SMB 445 端口直接暴露到公网</span></div>
+      </div>
+      <p>切勿将 SMB（445 端口）直接映射公网。出门在外使用 5G 访问家里媒体库时，推荐配置带有效 TLS 证书的 <strong>WebDAV HTTPS 反向代理</strong>（例如 <code>https://nas.example.com:5006/media</code>，标准反代可在手动连接页选「其他 SMB / WebDAV NAS」填入完整 HTTPS 地址），或使用 Tailscale / WireGuard 异地组网零暴露安全回家。</p>
+    </article>
+  </div>
+</section>
+
+<section id="advanced">
+  <div class="sec-head"><span class="sec-eyebrow">第三步 · 极客可选加速引擎</span><h2>Navidrome 与 Immich 一键部署指南（可选）</h2><p>遵循「把复杂留给自己，简单留给用户」的设计原则，这两个引擎完全可选，折叠在藏阁「设置 → 高级 / 可选加速引擎」中。</p></div>
+  <div class="note-banner"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><p><strong>新手无需折腾：</strong>日常家庭看片、听歌、看相册和读漫画，前面配置好的<strong>单个 SMB 或 WebDAV 就已完整支持</strong>。只有当你拥有数万首无损曲库、或想要服务端 AI 相册检索时，才推荐按需部署以下容器。</p></div>
+  <div class="engine-grid">
+    <article class="engine-card">
+      <div class="engine-head"><h3>Navidrome 音乐加速引擎</h3><span class="mock-pill">解锁端内删歌 + 实时歌词</span></div>
+      <p>面向大型无损音乐库的轻量开源服务器。使用下方标准 Docker Compose 模板部署，开箱打通藏阁高阶音乐体验：</p>
+      <div class="code-wrap">
+        <div class="code-bar"><span>docker-compose.yml（Navidrome 标准模板）</span><button type="button" class="copy-btn" data-copy-target="code-navidrome" data-copied-label="已复制 ✓">复制配置</button></div>
+        <pre><code id="code-navidrome">services:
+  navidrome:
+    image: deluan/navidrome:latest
+    container_name: navidrome
+    restart: unless-stopped
+    ports:
+      - &quot;4533:4533&quot;
+    environment:
+      ND_SCANSCHEDULE: 1h
+      ND_LOGLEVEL: info
+      # 关键：报告真实文件路径，开箱支持藏阁端内删歌与实时歌词
+      ND_SUBSONIC_DEFAULTREPORTREALPATH: &quot;true&quot;
+    volumes:
+      - &quot;/volume1/docker/navidrome:/data&quot;
+      # 挂载与 SMB 对应的音乐目录（需端内删歌请保持读写；仅听歌可加 :ro）
+      - &quot;/volume1/Media/Music:/music&quot;</code></pre>
+      </div>
+      <ul class="engine-list"><li><strong>关键环境变量：</strong><code>ND_SUBSONIC_DEFAULTREPORTREALPATH: "true"</code> 让服务端返回音频真实路径，配合藏阁已连接的 NAS 权限，<strong>开箱支持在藏阁端内直接删除歌曲，并自动读取同目录实时歌词（.lrc）</strong>。</li><li><strong>卷挂载建议：</strong>将宿主机真实音乐文件夹（如 <code>/volume1/Media/Music</code>）挂载到容器 <code>/music</code>，与 SMB 共享路径保持对应；若需端内删歌请勿加 <code>:ro</code> 只读后缀。</li><li><strong>填入藏阁：</strong>启动后在藏阁「设置 → 高级 / 可选加速引擎 → Navidrome」填入 <code>http://192.168.1.100:4533</code>（外网请配 HTTPS 反代如 <code>https://music.example.com</code>）及账号密码。</li></ul>
+      <p><a href="https://www.navidrome.org/docs/installation/" target="_blank" rel="noopener">Navidrome 官方安装文档 ↗</a></p>
+    </article>
+
+    <article class="engine-card">
+      <div class="engine-head"><h3>Immich 相册加速引擎</h3><span class="mock-pill blue">海量照片时间线与 AI 检索</span></div>
+      <p>面向数万张家庭照片与实况照片（Live Photo）的高性能自托管相册服务，官方推荐使用 Docker Compose 一键拉起：</p>
+      <div class="code-wrap">
+        <div class="code-bar"><span>终端一键拉取命令（Immich 官方标准流程）</span><button type="button" class="copy-btn" data-copy-target="code-immich" data-copied-label="已复制 ✓">复制配置</button></div>
+        <pre><code id="code-immich">mkdir -p ./immich-app &amp;&amp; cd ./immich-app
+REL=https://github.com/immich-app/immich/releases/latest/download
+curl -fsSL &quot;$REL/docker-compose.yml&quot; -o docker-compose.yml
+curl -fsSL &quot;$REL/example.env&quot; -o .env
+# Edit .env -&gt; UPLOAD_LOCATION=/volume1/Media/Immich
+docker compose up -d</code></pre>
+      </div>
+      <ul class="engine-list"><li><strong>存储路径设置：</strong>下载官方 <code>docker-compose.yml</code> 与 <code>.env</code> 后，将 <code>.env</code> 中的 <code>UPLOAD_LOCATION</code> 指向 NAS 数据盘目录（已有照片库可作为 External Library 挂载进容器）。</li><li><strong>填入藏阁：</strong>容器就绪后，在藏阁「设置 → 高级 / 可选加速引擎 → Immich」填入 <code>http://192.168.1.100:2283</code>（或 HTTPS 域名 <code>https://photos.example.com</code>）与登录凭据即可。</li></ul>
+      <p><a href="https://docs.immich.app/install/docker-compose/" target="_blank" rel="noopener">Immich 官方 Docker Compose 部署指南 ↗</a></p>
+    </article>
+  </div>
+</section>
+
+<p style="margin-top:36px">还有其他连接疑问？ <a href="support.html">前往技术支持与常见问答 ›</a></p>
+</div></main>
+<footer><a href="./">首页</a> <a href="setup.html">连接指南</a> <a href="guide.html">图文教程</a> <a href="support.html">技术支持</a> <a href="privacy.html">隐私政策</a> <a href="mailto:support@bytetiao.com">support@bytetiao.com</a></footer>
+<script src="guide.js"></script></body></html>

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual NAS Setup &amp; Advanced Guide · Kura</title><meta name="description" content="3-step illustrated NAS setup guide for Synology, fnOS, UGREEN, ZSpace, QNAP, and SMB/WebDAV, plus dual-router fixes and Navidrome/Immich Docker templates.">
+<link rel="alternate" hreflang="zh-Hans" href="../guide.html">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-Hant/guide.html">
+<link rel="alternate" hreflang="en" href="guide.html">
+<link rel="alternate" hreflang="ja" href="../ja/guide.html">
+<link rel="alternate" hreflang="x-default" href="guide.html">
+<link rel="icon" href="../kura.png"><link rel="stylesheet" href="../kura.css"></head>
+<body><header><nav><a class="brand" href="./"><img alt="" src="../kura.png" width="32" height="32">Kura</a><a href="setup.html">Setup</a><a href="guide.html" aria-current="page">Guide</a><a href="support.html">Support</a><details class="lang-menu"><summary>EN</summary><div class="lang-popover"><a href="../guide.html" lang="zh-Hans">简体中文</a><a href="../zh-Hant/guide.html" lang="zh-Hant">繁體中文</a><a href="guide.html" lang="en" aria-current="page">English</a><a href="../ja/guide.html" lang="ja">日本語</a></div></details></nav></header>
+<main><div class="guide">
+<div class="intro"><strong>About 3 minutes · Illustrated beginner guide</strong><h1>Connect your NAS in three clear steps.</h1><p>No ports or networking jargon required. Pick your NAS brand, turn on file sharing, note your local IP, and select your parent media folder in Kura—films, music, photos, and books organize themselves automatically.</p></div>
+<div class="guide-bar">
+  <div class="jump-links"><a href="#brands">① 6-Brand Visual Steps</a><a href="#troubleshooting">② Troubleshooting</a><a href="#advanced">③ Navidrome &amp; Immich</a></div>
+  <div class="lang-pills" aria-label="Language"><a href="../guide.html" lang="zh-Hans">简体中文</a><a href="../zh-Hant/guide.html" lang="zh-Hant">繁體中文</a><a href="guide.html" lang="en" aria-current="page">English</a><a href="../ja/guide.html" lang="ja">日本語</a></div>
+</div>
+
+<section id="brands">
+  <div class="sec-head"><span class="sec-eyebrow">Step 1 · Pick your storage brand</span><h2>6-Brand 3-Step Visual Connection Guide</h2><p>Select a brand pill below to view its exact menu flow. On home Wi-Fi, SMB is the simplest choice; an existing HTTPS WebDAV URL works directly too.</p></div>
+  <div class="brand-tabs" role="tablist" aria-label="6-Brand 3-Step Visual Connection Guide"><button type="button" role="tab" class="brand-tab" id="tab-synology" aria-controls="panel-synology" aria-selected="true" tabindex="0" data-brand="synology"><span>Synology</span><small>DSM 7.x</small></button><button type="button" role="tab" class="brand-tab" id="tab-fnos" aria-controls="panel-fnos" aria-selected="false" tabindex="-1" data-brand="fnos"><span>fnOS</span><small>fnOS App / Web</small></button><button type="button" role="tab" class="brand-tab" id="tab-ugreen" aria-controls="panel-ugreen" aria-selected="false" tabindex="-1" data-brand="ugreen"><span>UGREEN</span><small>UGOS Pro</small></button><button type="button" role="tab" class="brand-tab" id="tab-zspace" aria-controls="panel-zspace" aria-selected="false" tabindex="-1" data-brand="zspace"><span>ZSpace</span><small>ZOS</small></button><button type="button" role="tab" class="brand-tab" id="tab-qnap" aria-controls="panel-qnap" aria-selected="false" tabindex="-1" data-brand="qnap"><span>QNAP</span><small>QTS / QuTS</small></button><button type="button" role="tab" class="brand-tab" id="tab-generic" aria-controls="panel-generic" aria-selected="false" tabindex="-1" data-brand="generic"><span>Generic SMB &amp; WebDAV</span><small>TrueNAS / PC / WebDAV</small></button></div>
+  <div class="brand-panel" role="tabpanel" id="panel-synology" aria-labelledby="tab-synology" data-brand="synology">
+  <div class="brand-banner">
+    <h3>Synology NAS (DSM 7.x)</h3>
+    <span class="brand-tag">Direct SMB + 2FA device memory supported</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>Turn on SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">DSM Control Panel</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">Control Panel</span> › <span class="mock-crumb">File Services</span> › <span class="mock-crumb">SMB</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>Enable SMB service</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>Shared Folder › Media</span><span class="mock-pill">Read access ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">In Synology DSM, open Control Panel → File Services → SMB, check Enable SMB service, and click Apply. Under Shared Folder, ensure your user has Read permission (for WebDAV, install WebDAV Server and enable HTTPS).</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>Find your LAN IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">DSM Network / DS finder</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>Network → Network Interface → LAN 1</span></span><span class="mock-pill">1000 Mbps Connected</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">Subnet 255.255.255.0 (also shown in DS finder)</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">Open Control Panel → Network → Network Interface (or the DS finder mobile app) and note your NAS local IPv4 address (such as <code>192.168.1.100</code>).</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>Connect &amp; pick parent folder</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">Kura (iPhone / iPad)</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">Connected</span></div>
+          <div class="mock-folder"><span>📁 /Media (Parent folder)</span><span class="mock-pill blue">Auto-recursive scan</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 Films</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 Music</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ Photos</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 Books</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">In Kura, tap your discovered Synology (or enter <code>192.168.1.100</code>), sign in with your DSM account, and select your media <strong>parent folder</strong> (e.g. <code>/Media</code>)—Kura recursively recognizes films, music, photos, and books automatically.</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-fnos" aria-labelledby="tab-fnos" data-brand="fnos" hidden>
+  <div class="brand-banner">
+    <h3>fnOS NAS</h3>
+    <span class="brand-tag">One-switch SMB &amp; WebDAV sharing</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>Turn on SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">fnOS System Settings</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">Settings</span> › <span class="mock-crumb">File Sharing</span> › <span class="mock-crumb">SMB</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>SMB File Sharing</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>Visible Shares › Media</span><span class="mock-pill">Enabled ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">In the fnOS app or web console, open System Settings → File Sharing Protocols → SMB, turn on SMB, and confirm your media folders are checked for your account.</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>Find your LAN IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">fnOS Device Info / Network</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>Settings → Network → Interface 1</span></span><span class="mock-pill">LAN Online</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">Or copy the HTTPS WebDAV URL if using WebDAV</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">Check Device Info in the fnOS mobile app or Network Settings in the web admin to find your LAN IP address (e.g. <code>192.168.1.100</code>).</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>Connect &amp; pick parent folder</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">Kura (iPhone / iPad)</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">Connected</span></div>
+          <div class="mock-folder"><span>📁 /Media (Parent folder)</span><span class="mock-pill blue">Auto-recursive scan</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 Films</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 Music</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ Photos</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 Books</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">Back in Kura, tap your fnOS device (or enter <code>192.168.1.100</code>), sign in with your fnOS credentials, and choose your media <strong>parent folder</strong> for automatic recursive library detection.</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-ugreen" aria-labelledby="tab-ugreen" data-brand="ugreen" hidden>
+  <div class="brand-banner">
+    <h3>UGREEN NASync (UGOS Pro)</h3>
+    <span class="brand-tag">Full setup right from the UGREEN NAS app</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>Turn on SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">UGOS Pro · Control Panel</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">Control Panel</span> › <span class="mock-crumb">File Service</span> › <span class="mock-crumb">SMB</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>Enable SMB Service</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>Permissions › Media</span><span class="mock-pill">Read / R+W ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">In the UGREEN NAS app or desktop console, go to Control Panel → File Service → SMB, turn on Enable SMB Service, and verify your account can read the media shared folder.</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>Find your LAN IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">UGOS Pro · Network</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>Control Panel → Network → LAN</span></span><span class="mock-pill">Connected</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">Tip: reserve a static DHCP lease on your router</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">Open Control Panel → Network Settings to view your UGREEN NAS local IPv4 address (for example, <code>192.168.1.100</code>).</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>Connect &amp; pick parent folder</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">Kura (iPhone / iPad)</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">Connected</span></div>
+          <div class="mock-folder"><span>📁 /Media (Parent folder)</span><span class="mock-pill blue">Auto-recursive scan</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 Films</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 Music</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ Photos</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 Books</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">In Kura, select your UGREEN NAS or type <code>192.168.1.100</code>, sign in with your UGREEN username and password, and pick your media <strong>parent folder</strong> to recursively index all four collections.</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-zspace" aria-labelledby="tab-zspace" data-brand="zspace" hidden>
+  <div class="brand-banner">
+    <h3>ZSpace NAS (Uses Separate Samba Password)</h3>
+    <span class="brand-tag">Use your dedicated Samba account &amp; password</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>Turn on SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">ZSpace · File &amp; Sharing</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">System Settings</span> › <span class="mock-crumb">File &amp; Sharing</span> › <span class="mock-crumb">Samba</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>Enable Samba (SMB)</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>Dedicated Samba Password</span><span class="mock-pill">Configured ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">In the ZSpace app, open System Settings → File & Sharing Services → Samba (SMB), turn it on, and set a <strong>dedicated Samba password</strong> (SMB does not use SMS verification login).</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>Find your LAN IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">ZSpace · Samba Info</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>Same screen shows IP &amp; Samba username</span></span><span class="mock-pill">Note both fields</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">Samba account example: zspace_family</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">Right on that Samba screen (or under Network Settings), note both the <strong>LAN IP</strong> (e.g. <code>192.168.1.100</code>) and the displayed <strong>Samba account name</strong>.</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>Connect &amp; pick parent folder</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">Kura (iPhone / iPad)</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">Connected</span></div>
+          <div class="mock-folder"><span>📁 /Media (Parent folder)</span><span class="mock-pill blue">Auto-recursive scan</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 Films</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 Music</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ Photos</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 Books</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">In Kura, tap ZSpace or enter <code>192.168.1.100</code>, sign in with that exact Samba account name and Samba password, then pick your media <strong>parent folder</strong>.</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-qnap" aria-labelledby="tab-qnap" data-brand="qnap" hidden>
+  <div class="brand-banner">
+    <h3>QNAP NAS (QTS / QuTS hero)</h3>
+    <span class="brand-tag">Standard Microsoft Networking SMB 2/3</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>Turn on SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">QTS Control Panel</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">Control Panel</span> › <span class="mock-crumb">Network &amp; File</span> › <span class="mock-crumb">Win/Mac/NFS</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>Enable Microsoft Networking</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>Shared Folders › Media</span><span class="mock-pill">Applied ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">In QTS, open Control Panel → Network & File Services → Win/Mac/NFS/WebDAV → Microsoft Networking, enable file service, and click Apply (or enable HTTPS on the WebDAV tab).</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>Find your LAN IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">Network &amp; Virtual Switch</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>Network &amp; Virtual Switch → Interfaces</span></span><span class="mock-pill">Adapter 1 Online</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">Also visible in Qfinder Pro or Qmanager</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">Check Network & Virtual Switch (or Qfinder Pro / Qmanager) to find your QNAP local IPv4 address (e.g. <code>192.168.1.100</code>).</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>Connect &amp; pick parent folder</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">Kura (iPhone / iPad)</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">Connected</span></div>
+          <div class="mock-folder"><span>📁 /Media (Parent folder)</span><span class="mock-pill blue">Auto-recursive scan</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 Films</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 Music</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ Photos</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 Books</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">Back in Kura, tap your QNAP NAS or enter <code>192.168.1.100</code>, sign in with an account that has read access, and select your media <strong>parent folder</strong> for automatic recursive discovery.</p>
+    </article>
+  </div>
+</div><div class="brand-panel" role="tabpanel" id="panel-generic" aria-labelledby="tab-generic" data-brand="generic" hidden>
+  <div class="brand-banner">
+    <h3>Generic SMB &amp; Standard HTTPS WebDAV (TrueNAS / Unraid / macOS / Router)</h3>
+    <span class="brand-tag">Works with any SMB v2/v3 share or HTTPS WebDAV URL</span>
+  </div>
+  <div class="step-grid">
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">1</span><h4>Turn on SMB / WebDAV</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">SMB / WebDAV Server</span></div>
+        <div class="mock-body">
+          <div class="mock-crumbs"><span class="mock-crumb">File Sharing</span> › <span class="mock-crumb">SMB v2/v3</span> › <span class="mock-crumb">or HTTPS WebDAV</span></div>
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>SMB or HTTPS WebDAV On</span></span><span class="mock-switch"></span></div>
+          <div class="mock-row"><span>Read-only account recommended</span><span class="mock-pill">Ready ✓</span></div>
+        </div>
+      </div>
+      <p class="step-desc">Enable SMB (Samba) or HTTPS WebDAV on TrueNAS, Unraid, OpenWrt, macOS File Sharing, or your WebDAV server, and grant read access to your media directory (allow writes only to a dedicated photo-backup folder).</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">2</span><h4>Find your LAN IP</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">Device Network / Router List</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h10M9 9h6"/></svg><span>LAN IPv4 or Full WebDAV HTTPS URL</span></span><span class="mock-pill">Pick either one</span></div>
+          <div class="mock-kv">
+            <div class="mock-kv-label"><span>IPv4</span><span>LAN</span></div>
+            <div class="mock-ip">192.168.1.100</div>
+            <div class="mock-sub">WebDAV example: https://nas.example.com:5006/media</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">Find the device LAN IP (such as <code>192.168.1.100</code>) in its admin panel or your router’s connected-devices list; for WebDAV, copy the full HTTPS URL including path (e.g. <code>https://nas.example.com:5006/media</code>).</p>
+    </article>
+    <article class="step-card">
+      <div class="step-head"><span class="step-num">3</span><h4>Connect &amp; pick parent folder</h4></div>
+      <div class="ui-mock" aria-hidden="true">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">Kura (iPhone / iPad)</span></div>
+        <div class="mock-body">
+          <div class="mock-row"><span class="mock-row-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>192.168.1.100</span></span><span class="mock-pill">Connected</span></div>
+          <div class="mock-folder"><span>📁 /Media (Parent folder)</span><span class="mock-pill blue">Auto-recursive scan</span></div>
+          <div class="mock-libs">
+            <span class="mock-lib"><span>🎬 Films</span><b>✓</b></span>
+            <span class="mock-lib"><span>🎵 Music</span><b>✓</b></span>
+            <span class="mock-lib"><span>🖼️ Photos</span><b>✓</b></span>
+            <span class="mock-lib"><span>📚 Books</span><b>✓</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">In Kura, tap the discovered server—or expand manual entry, choose Other SMB / WebDAV NAS, and enter the IP or full HTTPS URL—then select your media <strong>parent folder</strong> to recursively index films, music, photos, and books.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="troubleshooting">
+  <div class="sec-head"><span class="sec-eyebrow">Step 2 · Quick fixes</span><h2>Beginner Troubleshooting</h2><p>Most first-time connection hiccups come down to one of these four settings—no router rewiring required.</p></div>
+  <div class="trouble-grid">
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">Dual Routers / Subnets</span></div>
+      <h3>① Dual routers or different subnets—why doesn’t auto-scan find my NAS?</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="topo-line">
+          <span class="topo-node"><span>iPhone on secondary Wi-Fi</span><small>192.168.2.20</small></span>
+          <span class="topo-arrow">Type IP directly · No bridge mode needed ✓ →</span>
+          <span class="topo-node"><span>NAS on primary router</span><small>192.168.1.100</small></span>
+        </div>
+        <div class="mock-sub">mDNS auto-discovery stops at router boundaries · Kura auto-expands manual IP entry after 3s</div>
+      </div>
+      <p>If a secondary mesh or bedroom router puts your iPhone on <code>192.168.2.x</code> while your NAS sits upstream on <code>192.168.1.100</code>, local broadcast discovery cannot cross subnets. <strong>You don’t need to switch your router to bridge mode</strong>—simply enter <code>192.168.1.100</code> directly in Kura’s address field and connect.</p>
+    </article>
+
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">iOS Permission</span></div>
+      <h3>② How to turn on iOS Local Network permission</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="mock-crumbs"><span class="mock-crumb">iOS Settings</span> › <span class="mock-crumb">Apps</span> › <span class="mock-crumb">Kura</span></div>
+        <div class="mock-row"><span class="mock-row-main"><span>Local Network</span></span><span style="display:inline-flex;align-items:center;gap:6px"><span class="mock-pill">Allowed</span><span class="mock-switch"></span></span></div>
+      </div>
+      <p>If “Don’t Allow” was tapped on first launch, iOS blocks both LAN discovery and <code>192.168.x.x</code> connections. Open <strong>Settings → Apps → Kura</strong> (or <strong>Settings → Privacy &amp; Security → Local Network</strong> on iOS 17) and switch on <strong>Local Network</strong>. Also ensure your phone isn’t on isolated Guest Wi-Fi.</p>
+    </article>
+
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">Synology 2FA</span></div>
+      <h3>③ Synology two-step verification (2FA): 6-digit code &amp; device memory</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="mock-sub" style="text-align:center;font-weight:600">Kura · Two-Step Verification (6-Digit OTP)</div>
+        <div class="otp-boxes"><span class="otp-box">4</span><span class="otp-box">8</span><span class="otp-box">2</span><span class="otp-box">9</span><span class="otp-box">1</span><span class="otp-box">6</span></div>
+        <div style="text-align:center"><span class="mock-pill">✓ Remembers this device in iOS Keychain after one check</span></div>
+      </div>
+      <p>At home over pure LAN SMB (<code>192.168.1.100</code>), 2FA is not prompted at all. When connecting via DSM APIs or remotely with two-step verification enabled, Kura automatically displays a 6-digit verification sheet—enter the current code from your authenticator app once, and Kura remembers your device so you won’t have to re-enter it.</p>
+    </article>
+
+    <article class="trouble-card">
+      <div><span class="mock-pill blue">5G Remote Access</span></div>
+      <h3>④ Safe 5G remote access away from home (HTTPS WebDAV reverse proxy)</h3>
+      <div class="trouble-visual" aria-hidden="true">
+        <div class="topo-line">
+          <span class="topo-node"><span>5G Cellular</span><small>iPhone / iPad</small></span>
+          <span class="topo-arrow">🔒 TLS HTTPS Proxy ▶</span>
+          <span class="topo-node"><span>WebDAV Gateway</span><small>nas.example.com</small></span>
+        </div>
+        <div><span class="mock-pill danger">✕ Never expose SMB port 445 directly to the public internet</span></div>
+      </div>
+      <p>Never port-forward SMB (port 445) to the public internet. For smooth 5G streaming outside your home, expose <strong>WebDAV over HTTPS</strong> behind a reverse proxy with a valid TLS certificate (e.g. <code>https://nas.example.com:5006/media</code>; choose “Other SMB / WebDAV NAS” for standard proxies), or use a private mesh VPN like Tailscale or WireGuard.</p>
+    </article>
+  </div>
+</section>
+
+<section id="advanced">
+  <div class="sec-head"><span class="sec-eyebrow">Step 3 · Optional pro acceleration</span><h2>One-Click Navidrome &amp; Immich Deployment (Optional)</h2><p>Built around simplicity first: both services are 100% optional and tucked neatly under Kura → Settings → Advanced / Optional Acceleration.</p></div>
+  <div class="note-banner"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><p><strong>Zero extra containers needed to start:</strong> A single SMB or WebDAV connection already powers films, music, photos, and books. Deploy the containers below only if you want instant indexing for tens of thousands of lossless tracks or server-side AI photo search.</p></div>
+  <div class="engine-grid">
+    <article class="engine-card">
+      <div class="engine-head"><h3>Navidrome Music Engine</h3><span class="mock-pill">Unlocks in-app delete &amp; live lyrics</span></div>
+      <p>A fast, lightweight music server for large lossless libraries. Deploy this Docker Compose template to unlock deeper Kura integration out of the box:</p>
+      <div class="code-wrap">
+        <div class="code-bar"><span>docker-compose.yml (Standard Kura-ready template)</span><button type="button" class="copy-btn" data-copy-target="code-navidrome" data-copied-label="Copied ✓">Copy snippet</button></div>
+        <pre><code id="code-navidrome">services:
+  navidrome:
+    image: deluan/navidrome:latest
+    container_name: navidrome
+    restart: unless-stopped
+    ports:
+      - &quot;4533:4533&quot;
+    environment:
+      ND_SCANSCHEDULE: 1h
+      ND_LOGLEVEL: info
+      # Key for Kura: report real file paths for in-app track deletion &amp; live lyrics
+      ND_SUBSONIC_DEFAULTREPORTREALPATH: &quot;true&quot;
+    volumes:
+      - &quot;/volume1/docker/navidrome:/data&quot;
+      # Mount your NAS music folder (keep read-write for in-app delete, or add :ro)
+      - &quot;/volume1/Media/Music:/music&quot;</code></pre>
+      </div>
+      <ul class="engine-list"><li><strong>Key flag:</strong> <code>ND_SUBSONIC_DEFAULTREPORTREALPATH: "true"</code> reports real file paths over Subsonic so Kura—paired with your NAS share credentials—<strong>supports deleting unwanted tracks right inside Kura and matching same-folder live <code>.lrc</code> lyrics</strong>.</li><li><strong>Volume mount tip:</strong> Mount your host music folder (such as <code>/volume1/Media/Music</code>) to <code>/music</code> matching your SMB share layout; omit <code>:ro</code> if you want in-app song deletion.</li><li><strong>Connect in Kura:</strong> Open Settings → Advanced → Navidrome and enter <code>http://192.168.1.100:4533</code> (or an HTTPS domain such as <code>https://music.example.com</code>) with your login.</li></ul>
+      <p><a href="https://www.navidrome.org/docs/installation/" target="_blank" rel="noopener">Official Navidrome installation docs ↗</a></p>
+    </article>
+
+    <article class="engine-card">
+      <div class="engine-head"><h3>Immich Photo Engine</h3><span class="mock-pill blue">Fast massive timelines &amp; AI albums</span></div>
+      <p>High-performance self-hosted photo and Live Photo management. Deploy via the official Docker Compose workflow:</p>
+      <div class="code-wrap">
+        <div class="code-bar"><span>Quick-start terminal commands (Official Immich flow)</span><button type="button" class="copy-btn" data-copy-target="code-immich" data-copied-label="Copied ✓">Copy snippet</button></div>
+        <pre><code id="code-immich">mkdir -p ./immich-app &amp;&amp; cd ./immich-app
+REL=https://github.com/immich-app/immich/releases/latest/download
+curl -fsSL &quot;$REL/docker-compose.yml&quot; -o docker-compose.yml
+curl -fsSL &quot;$REL/example.env&quot; -o .env
+# Edit .env -&gt; UPLOAD_LOCATION=/volume1/Media/Immich
+docker compose up -d</code></pre>
+      </div>
+      <ul class="engine-list"><li><strong>Storage path:</strong> Download the official <code>docker-compose.yml</code> and <code>.env</code>, set <code>UPLOAD_LOCATION</code> in <code>.env</code> to your NAS volume, and optionally mount existing photo folders as an External Library.</li><li><strong>Connect in Kura:</strong> Open Settings → Advanced → Immich and enter <code>http://192.168.1.100:2283</code> (or <code>https://photos.example.com</code>) with your credentials.</li></ul>
+      <p><a href="https://docs.immich.app/install/docker-compose/" target="_blank" rel="noopener">Official Immich Docker Compose guide ↗</a></p>
+    </article>
+  </div>
+</section>
+
+<p style="margin-top:36px">Still running into a connection issue? <a href="support.html">Visit Support &amp; FAQ ›</a></p>
+</div></main>
+<footer><a href="./">Home</a> <a href="setup.html">Setup</a> <a href="guide.html">Guide</a> <a href="support.html">Support</a> <a href="privacy.html">Privacy</a> <a href="mailto:support@bytetiao.com">support@bytetiao.com</a></footer>
+<script src="../guide.js"></script></body></html>
